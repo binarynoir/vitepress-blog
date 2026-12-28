@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.5] - 2026-12-28
+
 ### Fixed
 
 - On a blog with no browse panel, such as one with a single post, the Subscribe link no longer sits in a floating box, and it opens the subscribe dialog instead of the raw feed. The line now has its own class, `vp-blog-subscribe-line`; `vp-blog-subscribe` is only the dialog, whose text alignment and spacing are right again
