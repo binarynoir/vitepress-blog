@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- On a blog with no browse panel, such as one with a single post, the Subscribe link no longer sits in a floating box, and it opens the subscribe dialog instead of the raw feed. The line now has its own class, `vp-blog-subscribe-line`; `vp-blog-subscribe` is only the dialog, whose text alignment and spacing are right again
+- A card's image link has a name for screen readers when the post sets no `imageAlt`: the image takes the post's title as its alt text
+- Post counts in the browse panel are darker, and filters that would show nothing stay readable instead of fading
+
 ## [0.7.4] - 2026-12-24
 
 ### Changed

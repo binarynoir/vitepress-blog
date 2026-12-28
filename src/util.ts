@@ -17,12 +17,17 @@ export function escapeHtml(value: string): string {
  * evaluate `{{ }}` even when the Markdown escaped it.
  */
 export function escapeMarkdown(text: string): string {
-  const escaped = text
+  const escaped = escapeMarkdownAlt(text);
+  return /[{}]/.test(escaped) ? `<span v-pre>${escaped}</span>` : escaped;
+}
+
+/** Escapes an image's alt text for Markdown. It becomes an attribute, where Vue leaves braces alone and a span would show. */
+export function escapeMarkdownAlt(text: string): string {
+  return text
     .replace(/[\\`*_[\]#|~]/g, '\\$&')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
-  return /[{}]/.test(escaped) ? `<span v-pre>${escaped}</span>` : escaped;
 }
 
 /** HTML text that Vue leaves alone: braces go in a `v-pre` span. */

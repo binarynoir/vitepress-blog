@@ -149,7 +149,7 @@ blog:
 | `date`          | none                                       | When the post was published: a date, or a date and time. See [Dates and times](#dates-and-times). Newest first; undated posts go last.                                                                    |
 | `updated`       | none                                       | When the post was last changed, in the same forms. The byline shows both: "Published … · Updated …". It is the feed's last-updated time.                                                                  |
 | `image`         | none                                       | Card, social and feed image: a path relative to the post, a public path (`/cover.png`) or a URL. `{ src, alt, fit, position }` also works.                                                                |
-| `imageAlt`      | `''`                                       | Alt text for the image.                                                                                                                                                                                   |
+| `imageAlt`      | the post's title, on cards                 | Alt text for the image: say what it shows.                                                                                                                                                                |
 | `imageFit`      | `cover`                                    | How cards fit the image in their frame: `cover` crops it to fill the frame, `contain` shows all of it, letterboxed. Use `contain` for logos and diagrams.                                                 |
 | `imagePosition` | the centre                                 | Which part of a cropped image stays in view, as CSS `object-position`: `top`, `left`, `30% 20%`.                                                                                                          |
 | `author`        | the `defaultAuthor` option                 | A name, a key from the `authors` option, `{ name, url, email }`, or a list of these. `authors` works too.                                                                                                 |
@@ -352,7 +352,8 @@ api 2   performance 2   release 2   ux 2   accessibility 1   +3 more
   place of its name ("October 2026"), with a × beside it that takes it off.
 - **Counts follow the view.** Each tab, keyword and date says how many posts
   it would show with the other filters kept, so readers can see where a click
-  leads. Those that would show nothing are dimmed.
+  leads. Those that would show nothing are set apart: a 0, an outlined keyword, or
+  quieter text in a drop-down.
 - **Dates are years and their months.** The date drop-down lists each year
   with its months beneath it. A month keeps its year active, and choosing it
   again steps back out to the whole year.

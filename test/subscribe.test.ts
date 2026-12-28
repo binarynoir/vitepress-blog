@@ -68,6 +68,15 @@ describe('handleFeedClick', () => {
     expect(dialog()).toBeNull();
   });
 
+  it('opens the dialog from the line a blog without a browse panel has', () => {
+    document.body.innerHTML = '<div class="vp-blog-subscribe-line"><p><a href="/blog/feed.xml">Subscribe</a></p></div>';
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    Object.defineProperty(event, 'target', { value: document.querySelector('a') });
+    handleFeedClick(event, data);
+    expect(event.defaultPrevented).toBe(true);
+    expect(dialog()?.open).toBe(true);
+  });
+
   it('leaves the links inside the dialog alone', () => {
     openSubscribeDialog(data.feeds[0], data.labels);
     const viewFeed = dialog()!.querySelector<HTMLAnchorElement>('a[href="/blog/feed.xml"]')!;

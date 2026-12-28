@@ -66,6 +66,13 @@ describe('blog pages', () => {
     expect(site.render('news/index.md')).toContain('<img src="./img/cover.png" alt="Cover">');
   });
 
+  it("names a card's image link after the post when the image has no alt text", () => {
+    site
+      .write('alt/index.md', frontmatter(['blog-index: true'], '# Alt\n'))
+      .write('alt/a.md', frontmatter(['blog:', '  title: Using {{ x }} & <b>', '  image: /a.png'], '# A\n'));
+    expect(site.render('alt/index.md')).toContain('<img src="/a.png" alt="Using {{ x }} &amp; &lt;b&gt;">');
+  });
+
   it('letterboxes an image with imageFit: contain, and positions a cropped one', () => {
     site
       .write('fit/index.md', frontmatter(['blog-index: true'], '# Fit\n'))

@@ -248,7 +248,7 @@ function layoutRow(row: HTMLElement, labels: BlogLabels): void {
  * Brings the browse panel in step with the filter. Each tab and choice links
  * to the view with it toggled, and counts the posts it would show with the
  * other filters kept, so a reader can see where every next step leads;
- * choices that would show nothing are dimmed. A drop-down's button shows its
+ * choices that would show nothing are set apart. A drop-down's button shows its
  * chosen value, with a link beside it that takes the filter off. Every
  * drop-down closes, since this runs once a choice has been followed.
  */

@@ -11,7 +11,15 @@ import {
 } from './dates.js';
 import { toFeedPath } from './feed.js';
 import { DEFAULT_LABELS, type BlogAuthor, type BlogLabels, type BlogOptions } from './types.js';
-import { escapeHtml, escapeMarkdown, escapeTemplateText, isExternalUrl, toMarkdownUrl, toPageLink } from './util.js';
+import {
+  escapeHtml,
+  escapeMarkdown,
+  escapeMarkdownAlt,
+  escapeTemplateText,
+  isExternalUrl,
+  toMarkdownUrl,
+  toPageLink,
+} from './util.js';
 
 /** Marker a blog page can use to say where its list of posts goes. Without it the list is appended. */
 export const BLOG_POSTS_PLACEHOLDER = '<!-- blog-posts -->';
@@ -229,7 +237,8 @@ function renderCard(post: PostPage, context: RenderContext, index: IndexPage): s
     .filter(Boolean)
     .map((modifier) => ` vp-blog-card--${modifier}`)
     .join('');
-  const alt = escapeMarkdown(post.post.imageAlt);
+  // The image links to the post, so without alt text of its own it takes the title: an empty alt leaves the link nameless.
+  const alt = escapeMarkdownAlt(post.post.imageAlt || post.post.title);
   return [
     `<article class="vp-blog-card${modifiers}"${imageStyle(post)} ${toItemAttributes(post, context)}>`,
     ...(image ? block('vp-blog-card__image', `[![${alt}](${toMarkdownUrl(image)})](${toMarkdownUrl(link)})`) : []),
@@ -546,7 +555,7 @@ export function renderPostList(pinned: PostPage[], rest: PostPage[], index: Inde
   const browse = renderBrowse(all, index, context);
   const lines = [
     `<div class="vp-blog" data-vp-blog ${renderClientAttributes(index, context)}>`,
-    ...(browse.length ? browse : block('vp-blog-subscribe', renderRssLink(index, context))),
+    ...(browse.length ? browse : block('vp-blog-subscribe-line', renderRssLink(index, context))),
     '<div class="vp-blog-filter" data-vp-blog-filter role="status" hidden></div>',
   ];
   if (pinned.length)

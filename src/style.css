@@ -380,8 +380,7 @@
   text-decoration: none;
   transition:
     border-color 0.25s,
-    color 0.25s,
-    opacity 0.25s;
+    color 0.25s;
 }
 
 .vp-blog .vp-blog-tabs > .vp-blog-facet__chips a:hover {
@@ -448,8 +447,7 @@
   text-decoration: none;
   transition:
     background-color 0.25s,
-    color 0.25s,
-    opacity 0.25s;
+    color 0.25s;
 }
 
 .vp-blog .vp-blog-keywords a:hover {
@@ -649,9 +647,7 @@
   color: var(--vp-c-text-1);
   line-height: 20px;
   text-decoration: none;
-  transition:
-    background-color 0.15s,
-    opacity 0.25s;
+  transition: background-color 0.15s;
 }
 
 .vp-blog .vp-blog-menu__panel a:hover {
@@ -677,7 +673,7 @@
 }
 
 .vp-blog-facet__count {
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
@@ -686,13 +682,18 @@
   color: inherit;
 }
 
-/* A choice that would show no posts with the other filters kept. */
-.vp-blog .vp-blog-browse a.is-empty {
-  opacity: 0.4;
+/*
+ * A choice that would show no posts with the other filters kept. It is still a
+ * link, so it stays readable: its count says 0, a keyword loses its fill, and a
+ * drop-down's choice is quieter.
+ */
+.vp-blog .vp-blog-keywords a.is-empty {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--vp-c-divider);
 }
 
-.vp-blog .vp-blog-browse a.is-empty:hover {
-  opacity: 0.75;
+.vp-blog .vp-blog-menu__panel a.is-empty:not(:hover) {
+  color: var(--vp-c-text-2);
 }
 
 /* The date drop-down: each year, then its months four to a line. */
@@ -983,13 +984,13 @@
   margin-right: auto;
 }
 
-/* The "Subscribe" RSS link on blog pages and blocks. */
-.vp-blog-subscribe {
+/* The "Subscribe" RSS link, on a line of its own when the blog has no browse panel. */
+.vp-blog-subscribe-line {
   margin: 8px 0;
   text-align: right;
 }
 
-.vp-blog-subscribe p {
+.vp-blog-subscribe-line p {
   margin: 0;
 }
 

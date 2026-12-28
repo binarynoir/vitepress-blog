@@ -230,7 +230,8 @@ describe('the Subscribe link', () => {
     site.write('bare/a.md', frontmatter(['blog:', '  date: 2026-01-05'], '# a\n'));
     const page = site.render('bare/index.md', { siteUrl: 'https://example.com' });
     expect(page).not.toContain('vp-blog-browse');
-    expect(page).toContain('<div class="vp-blog-subscribe">');
+    // Not the dialog's class, whose styles and click handling would apply to the line.
+    expect(page).toContain('<div class="vp-blog-subscribe-line">');
   });
 });
 
